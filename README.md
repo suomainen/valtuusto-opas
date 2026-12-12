@@ -102,6 +102,10 @@ Pohjan muutosten jälkeen tarkistetaan vähintään:
 
 GitHub Pages julkaisee `main`-haaran juuren. Pages-välimuisti on 10 minuuttia, joten päivitä selain tarvittaessa Ctrl+F5:llä.
 
+Oskarin koneella julkaisu tehdään tuplaklikkaamalla repon juuren `julkaisu.cmd`:tä (ei versionhallinnassa). Se käyttää yhteistä julkaisumoottoria kansiossa `C:\Koodauksia\julkaisut` (`repot.json`: `valtuusto-opas`): tuo Clauden toimittamat `*.bundle`-tiedostot, lukee version `CHANGELOG.md`:stä, tallentaa ja tagaa, vie GitHubiin ja odottaa, että uusi versio näkyy sivulla. Valinnat: `-Demo` (kokeilu, ei muutoksia), `-NoPush` (ilman GitHubia), `-Viesti "..."` (oma commit-otsikko). Lokit: `%TEMP%\julkaisut_valtuusto-opas`. Etäjulkaisu puhelimella toimii yhteisen julkaisuvahdin kautta (`julkaisut.cmd -AsennaVahti`).
+
+Käsin:
+
 ```
 git pull --rebase
 git add -A

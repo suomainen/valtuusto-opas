@@ -38,3 +38,9 @@ build/
 *.log
 *.bak
 *.orig
+
+# Julkaisu (Clauden toimitukset ja julkaisuvahti)
+*.bundle
+julkaise.pyynto
+julkaise.kaynnissa
+julkaisu-tulos.txt
