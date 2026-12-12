@@ -51,6 +51,7 @@ valtuusto-opas/
 │   └── scripts/               prepare_meeting.py ja build_guide.py
 ├── rakennusohje.md            koko työkalu yhtenä jaettavana Markdown-tiedostona
 ├── aineisto/VVVV-KK-PP/       kokouksen lähdeaineisto tekstinä ja kuvina sekä tarkistusskriptit
+├── tyokalut/                  julkaisu.ps1 ja logo.txt: julkaisu yhdellä tuplaklikkauksella
 ├── CHANGELOG.md
 ├── LICENSE
 └── .nojekyll                  Pages julkaisee tiedostot sellaisenaan
@@ -102,7 +103,7 @@ Pohjan muutosten jälkeen tarkistetaan vähintään:
 
 GitHub Pages julkaisee `main`-haaran juuren. Pages-välimuisti on 10 minuuttia, joten päivitä selain tarvittaessa Ctrl+F5:llä.
 
-Oskarin koneella julkaisu tehdään tuplaklikkaamalla repon juuren `julkaisu.cmd`:tä (ei versionhallinnassa). Se käyttää yhteistä julkaisumoottoria kansiossa `C:\Koodauksia\julkaisut` (`repot.json`: `valtuusto-opas`): tuo Clauden toimittamat `*.bundle`-tiedostot, lukee version `CHANGELOG.md`:stä, tallentaa ja tagaa, vie GitHubiin ja odottaa, että uusi versio näkyy sivulla. Valinnat: `-Demo` (kokeilu, ei muutoksia), `-NoPush` (ilman GitHubia), `-Viesti "..."` (oma commit-otsikko). Lokit: `%TEMP%\julkaisut_valtuusto-opas`. Etäjulkaisu puhelimella toimii yhteisen julkaisuvahdin kautta (`julkaisut.cmd -AsennaVahti`).
+Oskarin koneella julkaisu tehdään tuplaklikkaamalla repon juuren `julkaisu.cmd`:tä (ei versionhallinnassa). Se ajaa skriptin `tyokalut/julkaisu.ps1`, joka on itsenäinen (asetukset tiedoston alussa): tuo Clauden toimittamat `*.bundle`-tiedostot, lukee version `CHANGELOG.md`:stä, tallentaa ja tagaa, vie GitHubiin ja odottaa, että uusi versio näkyy sivulla. Valinnat: `-Demo` (kokeilu, ei muutoksia), `-NoPush` (ilman GitHubia), `-Viesti "..."` (oma commit-otsikko). Lokit: `%TEMP%\julkaisut_valtuusto-opas`. Saman julkaisun voi ajaa myös yhteisestä keskittimestä `C:\Koodauksia\julkaisut` (`julkaisut.cmd valtuusto-opas`), jonka julkaisuvahti hoitaa etäjulkaisun puhelimella (`julkaisut.cmd -AsennaVahti`).
 
 Käsin:
 
